@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoann LUCAS · Le métier, transformé en logiciel</title>
+<!-- MAQUETTE LOCALE 0.2 (05/12/2026), version « agence ». Rien n'est publié.
+     Aucune donnée perso : ni téléphone, ni mail, ni adresse, ni photo, ni employeur nommé, ni code du travail.
+     Aucune ressource externe (polices, scripts) : tout est dans ce fichier. Version sobre gardée : version-sobre-0.1.html -->
+<style>
+  :root {
+    --nuit: #070b16; --nuit-2: #0d1426; --carte: rgba(255,255,255,.045); --bord: rgba(255,255,255,.09);
+    --texte: #e8edf7; --doux: #9aa6bd; --bleu: #4f8cff; --cyan: #22d3ee; --violet: #a78bfa; --or: #f5c66b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--nuit); color: var(--texte); font-family: "Segoe UI Variable", "Segoe UI", Calibri, system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; }
+  a { color: inherit; }
+  .conteneur { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .degrade { background: linear-gradient(100deg, var(--bleu), var(--cyan) 45%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- Accueil plein écran ---------- */
+  .accueil { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
+  .aurore { position: absolute; inset: -20%; filter: blur(80px); opacity: .55; pointer-events: none; }
+  .aurore span { position: absolute; border-radius: 50%; animation: derive 18s ease-in-out infinite alternate; }
+  .aurore span:nth-child(1) { width: 46vw; height: 46vw; background: #1d4ed8; left: 8%; top: 12%; }
+  .aurore span:nth-child(2) { width: 38vw; height: 38vw; background: #0e7490; right: 6%; top: 30%; animation-delay: -6s; }
+  .aurore span:nth-child(3) { width: 30vw; height: 30vw; background: #6d28d9; left: 38%; bottom: 0; animation-delay: -12s; }
+  @keyframes derive { to { transform: translate(6vw, -4vh) scale(1.15); } }
+  .grille-fond { position: absolute; inset: 0; background-image: linear-gradient(var(--bord) 1px, transparent 1px), linear-gradient(90deg, var(--bord) 1px, transparent 1px);
+    background-size: 64px 64px; mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 75%); opacity: .5; }
+  .accueil .conteneur { position: relative; z-index: 1; }
+  .surtitre { display: inline-flex; gap: 10px; align-items: center; border: 1px solid var(--bord); background: var(--carte); padding: 6px 14px; border-radius: 99px; font-size: .9rem; color: var(--doux); backdrop-filter: blur(8px); }
+  .surtitre i { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 12px #34d399; }
+  .accueil h1 { font-size: clamp(2.6rem, 7.5vw, 6.2rem); line-height: 1.02; margin: 22px 0 10px; letter-spacing: -.03em; font-weight: 800; }
+  .accueil .nom { font-size: clamp(1rem, 2vw, 1.25rem); letter-spacing: .35em; text-transform: uppercase; color: var(--doux); }
+  .accueil .sous-titre { max-width: 640px; font-size: clamp(1.05rem, 1.8vw, 1.3rem); color: var(--doux); }
+  .boutons { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .bouton { padding: 14px 24px; border-radius: 12px; text-decoration: none; font-weight: 700; transition: transform .2s, box-shadow .2s; }
+  .bouton:hover { transform: translateY(-2px); }
+  .bouton.plein { background: linear-gradient(100deg, var(--bleu), var(--cyan)); color: #04101f; box-shadow: 0 10px 30px rgba(79,140,255,.35); }
+  .bouton.vide { border: 1px solid var(--bord); background: var(--carte); }
+  .defiler { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--doux); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; animation: flotte 2.4s ease-in-out infinite; }
+  @keyframes flotte { 50% { transform: translate(-50%, 8px); } }
+
+  /* ---------- Chiffres ---------- */
+  .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--bord); border: 1px solid var(--bord); border-radius: 20px; overflow: hidden; margin-top: -60px; position: relative; z-index: 2; }
+  .chiffre { background: var(--nuit-2); padding: 28px 20px; text-align: center; text-decoration: none; transition: background .2s; }
+  a.chiffre:hover { background: #13203a; }
+  .chiffre b { display: block; font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 800; letter-spacing: -.02em; }
+  .chiffre b.sans-coupure { white-space: nowrap; font-size: clamp(1.5rem, 2.8vw, 2.3rem); }
+  .chiffre span { color: var(--doux); font-size: .92rem; }
+
+  /* ---------- Bandeau défilant des technologies ---------- */
+  .bandeau { margin: 70px 0 10px; overflow: hidden; border-block: 1px solid var(--bord); padding: 18px 0; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .bandeau div { display: flex; gap: 46px; width: max-content; animation: defile 38s linear infinite; font-size: 1.15rem; color: var(--doux); white-space: nowrap; }
+  .bandeau b { color: var(--texte); font-weight: 600; }
+  @keyframes defile { to { transform: translateX(-50%); } }
+
+  section { padding: 90px 0 20px; }
+  .etiquette-section { color: var(--cyan); font-size: .85rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 700; }
+  h2 { font-size: clamp(1.9rem, 4.2vw, 3.2rem); line-height: 1.1; letter-spacing: -.02em; margin: 10px 0 18px; font-weight: 800; }
+  .intro { color: var(--doux); max-width: 680px; font-size: 1.1rem; }
+
+  /* ---------- Manifeste ---------- */
+  .manifeste { font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.35; font-weight: 600; letter-spacing: -.01em; max-width: 960px; }
+  .manifeste em { font-style: normal; }
+  .colonnes-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+  .encart { border: 1px solid var(--bord); background: var(--carte); border-radius: 18px; padding: 22px 24px; }
+  .encart h3 { margin: 0 0 6px; }
+  .encart p { margin: 0; color: var(--doux); }
+
+  /* ---------- Applications : grille « bento » avec téléphones dessinés ---------- */
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; }
+  .appli { position: relative; border: 1px solid var(--bord); background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015)); border-radius: 22px; padding: 22px; overflow: hidden;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s; }
+  .appli:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--teinte) 60%, transparent); }
+  .appli::before { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: var(--teinte); filter: blur(90px); opacity: .28; top: -90px; right: -90px; }
+  .appli.large { grid-column: span 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: center; }
+  .appli.pleine { grid-column: span 3; grid-template-columns: 1.6fr .4fr; }
+  .appli h3 { font-size: 1.45rem; margin: 6px 0 6px; position: relative; }
+  .appli p { color: var(--doux); margin: 0 0 14px; position: relative; }
+  .appli .tag { font-size: .78rem; letter-spacing: .15em; text-transform: uppercase; color: var(--teinte); font-weight: 700; position: relative; }
+  .puces-tech { display: flex; flex-wrap: wrap; gap: 6px; position: relative; }
+  .puces-tech span { font-size: .78rem; border: 1px solid var(--bord); border-radius: 99px; padding: 3px 10px; color: var(--texte); background: rgba(0,0,0,.25); }
+  .telephone { position: relative; width: 150px; height: 290px; margin: 6px auto 16px; border-radius: 28px; border: 6px solid #1e2638; background: #0a0f1c; box-shadow: 0 20px 50px rgba(0,0,0,.5); overflow: hidden; }
+  .appli.large .telephone { width: 170px; height: 330px; margin: 0 auto; }
+  .telephone svg { width: 100%; height: 100%; display: block; }
+  /* Vraies captures des applis (données fictives), 05/12/2026 */
+  .telephone img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; }
+  .duo { display: flex; gap: 12px; justify-content: center; position: relative; }
+  .duo .telephone, .appli.large .duo .telephone { width: 145px; height: 285px; margin: 6px 0 16px; }
+  .appli.large .duo .telephone { margin: 0; }
+  .ecran-large { position: relative; border-radius: 16px; border: 6px solid #1e2638; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.5); margin: 0 0 16px; }
+  .ecran-large img { width: 100%; display: block; }
+  .ecran-large.sous-texte { margin: 18px 0 0; }
+  .appli.large .telephone.grand { width: 200px; height: 400px; }
+  .rangee-ecrans { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .rangee-ecrans .ecran-large { margin: 0; }
+  .zoomable { cursor: zoom-in; transition: transform .25s; }
+  .zoomable:hover { transform: scale(1.03); }
+  /* Agrandissement d'une capture au clic (fond sombre, un toucher referme) */
+  .visionneuse { position: fixed; inset: 0; z-index: 20; background: rgba(4,8,18,.92); display: flex; align-items: center; justify-content: center; padding: 24px 24px 48px;
+    opacity: 0; pointer-events: none; transition: opacity .25s; cursor: zoom-out; }
+  .visionneuse.ouverte { opacity: 1; pointer-events: auto; }
+  .visionneuse img { max-width: 100%; max-height: 100%; border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .visionneuse p { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: var(--doux); font-size: .85rem; margin: 0; }
+
+  /* ---------- Méthode IA ---------- */
+  .principes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+  .principe { border: 1px solid var(--bord); background: var(--carte); border-radius: 18px; padding: 24px; }
+  .principe .numero { font-size: 2.6rem; font-weight: 800; line-height: 1; opacity: .9; }
+  .principe h3 { margin: 12px 0 6px; font-size: 1.15rem; }
+  .principe p { margin: 0; color: var(--doux); }
+
+  /* ---------- Compétences ---------- */
+  .familles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 30px; }
+  .famille { border: 1px solid var(--bord); border-radius: 18px; padding: 22px; background: var(--carte); }
+  .famille h3 { margin: 0 0 12px; font-size: 1.05rem; color: var(--cyan); letter-spacing: .05em; }
+  .famille .puces-tech span { font-size: .9rem; padding: 5px 12px; }
+
+  /* ---------- Parcours ---------- */
+  .frise { position: relative; margin-top: 34px; padding-left: 34px; }
+  .frise::before { content: ""; position: absolute; left: 8px; top: 4px; bottom: 4px; width: 2px; background: linear-gradient(var(--bleu), var(--violet), transparent); }
+  .jalon { position: relative; margin-bottom: 34px; }
+  .jalon::before { content: ""; position: absolute; left: -32px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--nuit); border: 3px solid var(--cyan); box-shadow: 0 0 16px var(--cyan); }
+  .jalon .quand { color: var(--cyan); font-weight: 700; letter-spacing: .1em; font-size: .9rem; }
+  .jalon h3 { margin: 4px 0 4px; font-size: 1.3rem; }
+  .jalon p { margin: 0; color: var(--doux); max-width: 760px; }
+
+  /* ---------- Appel final ---------- */
+  .final { text-align: center; padding: 110px 0 60px; position: relative; }
+  .final h2 { font-size: clamp(2.2rem, 6vw, 4.6rem); }
+  .final .boutons { justify-content: center; }
+  footer { text-align: center; color: var(--doux); font-size: .85rem; padding: 30px 0 50px; border-top: 1px solid var(--bord); }
+  .note-maquette { position: fixed; right: 14px; bottom: 14px; z-index: 9; background: #3b2f0b; color: var(--or); border: 1px solid #6b5416; font-size: .78rem; padding: 6px 12px; border-radius: 99px; }
+
+  /* ---------- Apparition au défilement (léger : opacité + translation uniquement) ---------- */
+  .apparait { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .apparait.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .chiffres { grid-template-columns: repeat(2, 1fr); }
+    .bento, .principes, .familles, .colonnes-2 { grid-template-columns: 1fr; }
+    .appli.large, .appli.pleine { grid-column: auto; grid-template-columns: 1fr; }
+    .rangee-ecrans { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .duo { gap: 8px; }
+    .duo .telephone, .appli.large .duo .telephone { width: calc(50% - 4px); max-width: 145px; height: auto; aspect-ratio: 145 / 285; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+    .apparait { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== ACCUEIL ========== -->
+<header class="accueil">
+  <div class="aurore"><span></span><span></span><span></span></div>
+  <div class="grille-fond"></div>
+  <div class="conteneur">
+    <div class="surtitre"><i></i> Concepteur développeur WINDEV / WEBDEV · SQL Server · IA</div>
+    <h1>Le métier,<br><span class="degrade">transformé en logiciel.</span></h1>
+    <div class="nom">Yoann Lucas · depuis 1998</div>
+    <p class="sous-titre">28 ans à livrer aux gens du métier des outils simples et solides : ERP, interfaces, décisionnel, web.
+      Au travail, mes agents IA codent avec moi en WINDEV et WEBDEV et gèrent l'administratif : je pilote, je relis, je reprends la main quand il faut.
+      Le soir, je crée des applis complètes pour ma famille.</p>
+    <div class="boutons">
+      <a class="bouton plein" href="#applis">Voir mes réalisations</a>
+      <a class="bouton vide" href="CV-Yoann-Lucas.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+    </div>
+  </div>
+  <div class="defiler">Défiler</div>
+</header>
+
+<div class="conteneur">
+  <div class="chiffres apparait">
+    <div class="chiffre"><b class="compteur" data-cible="28">28</b><span>ans de développement</span></div>
+    <div class="chiffre"><b class="sans-coupure">5.5 → 2024</b><span>toutes les versions WINDEV</span></div>
+    <a class="chiffre" href="#applis"><b class="compteur degrade" data-cible="6">6</b><span>applications maison avec l'IA</span></a>
+    <div class="chiffre"><b class="compteur" data-cible="365">365</b><span>jours de sport par an</span></div>
+  </div>
+</div>
+
+<!-- Bandeau défilant (contenu doublé pour une boucle sans à-coup) -->
+<div class="bandeau"><div>
+  <span><b>WINDEV</b> 2024</span><span><b>WEBDEV</b> 2024</span><span><b>SQL Server</b></span><span><b>C#</b> / .NET (en formation)</span>
+  <span><b>SSIS</b></span><span><b>Dynamics 365</b></span><span><b>Cognos</b> 10</span><span><b>Claude Code</b></span>
+  <span><b>WINDEV</b> 2024</span><span><b>WEBDEV</b> 2024</span><span><b>SQL Server</b></span><span><b>C#</b> / .NET (en formation)</span>
+  <span><b>SSIS</b></span><span><b>Dynamics 365</b></span><span><b>Cognos</b> 10</span><span><b>Claude Code</b></span>
+</div></div>
+
+<div class="conteneur">
+
+  <!-- ========== QUI JE SUIS ========== -->
+  <section>
+    <div class="etiquette-section apparait">Qui je suis</div>
+    <p class="manifeste apparait">Technicien, puis formateur, puis concepteur développeur : j'ai toujours été <em class="degrade">du côté de ceux qui s'en servent</em>.
+      Un bon outil, c'est celui qu'on oublie parce qu'il marche.</p>
+    <div class="colonnes-2">
+      <div class="encart apparait"><h3>🤝 Je transmets</h3><p>Procédures, formations, agents IA partagés avec l'équipe : ce que je trouve, je le partage.</p></div>
+      <div class="encart apparait"><h3>🏃 Je tiens la distance</h3><p>Vélo, course à pied, triathlon, trail, chaque jour, et des sorties sportives entre collègues le midi. La même régularité guide mon travail.</p></div>
+    </div>
+  </section>
+
+  <!-- ========== APPLICATIONS ========== -->
+  <section id="applis">
+    <div class="etiquette-section apparait">Réalisations</div>
+    <h2 class="apparait">Six applications maison,<br><span class="degrade">conçues avec l'IA.</span></h2>
+    <p class="intro apparait">Projets personnels, développés le soir avec Claude Code. Je conçois, je relis, je teste en vrai : l'IA écrit avec moi. Les écrans sont de vraies captures, avec des données fictives.</p>
+
+    <div class="bento">
+      <!-- Neurylo (grande carte) -->
+      <article class="appli large apparait" style="--teinte:#4f8cff">
+        <div>
+          <div class="tag">Formation</div>
+          <h3>Neurylo</h3>
+          <p>Mon école personnelle, façon jeu : plus de 1 700 étapes pour passer du procédural WINDEV à l'objet, puis au C#.
+            Chaque notion est mise en face de WINDEV, chaque exercice est compilé et vérifié en direct, chaque parcours se termine par une note sur 20.</p>
+          <p>WINDEV et WEBDEV objet · C# · SQL Server · TypeScript · React · WinForms · WPF · WinUI · .NET MAUI · Blazor · Windows 11 · Claude · GitHub… et la liste s'allonge à chaque nouvelle envie d'apprendre.</p>
+          <div class="puces-tech"><span>C#</span><span>Blazor WebAssembly</span><span>Android</span><span>Roslyn</span></div>
+        </div>
+        <div class="telephone grand zoomable"><img src="images-applis/neurylo-lecon.jpg" alt="Neurylo : leçon « SI … ALORS » de WINDEV mise en face du if de C#" loading="lazy"></div>
+      </article>
+
+      <!-- YSO -->
+      <article class="appli apparait" style="--teinte:#34d399">
+        <div class="tag">Santé du foyer</div>
+        <div class="duo">
+          <div class="telephone zoomable"><img src="images-applis/yso-aujourdhui.jpg" alt="YSO : écran Aujourd'hui, reste à manger, sport et pouls" loading="lazy"></div>
+          <div class="telephone zoomable"><img src="images-applis/yso-progres-nutrition-sport.jpg" alt="YSO : progrès, nutrition sur 7 jours et sport par discipline" loading="lazy"></div>
+        </div>
+        <h3>YSO</h3>
+        <p>Repas, sport et objectifs de toute la famille. Elle se pilote à la voix, lit la montre en Bluetooth et se synchronise entre iPhone et Android sans jamais perdre une saisie.</p>
+        <div class="puces-tech"><span>C#</span><span>Blazor</span><span>.NET MAUI</span><span>Voix</span></div>
+      </article>
+
+      <!-- ROVE GPX -->
+      <article class="appli large apparait" style="--teinte:#f97316">
+        <div>
+          <div class="tag">Vélo</div>
+          <h3>ROVE GPX</h3>
+          <p>N'importe quel circuit GPX part de ma porte : les routes sont calculées hors ligne, le parcours file vers la montre et Strava.
+            En prime, une navigation 3D et un coach de home trainer qui impose les watts et adapte les séances.</p>
+          <div class="puces-tech"><span>GPS</span><span>GPX</span><span>Kotlin</span><span>C#</span><span>Hors ligne</span><span>Bluetooth / ANT+</span></div>
+          <div class="ecran-large zoomable sous-texte"><img src="images-applis/rove-course-3d.jpg" alt="ROVE GPX : course 3D du home trainer, peloton d'animaux" loading="lazy"></div>
+        </div>
+        <div class="telephone grand zoomable"><img src="images-applis/rove-recalage.jpg" alt="ROVE GPX : circuit recalé avec liaisons, météo, vent et profil" loading="lazy"></div>
+      </article>
+
+      <!-- BikeFit -->
+      <article class="appli apparait" style="--teinte:#a78bfa">
+        <div class="tag">Position à vélo</div>
+        <div class="duo">
+          <div class="telephone zoomable"><img src="images-applis/bikefit-resultat.jpg" alt="BikeFit : premier réglage, hauteur de selle de départ" loading="lazy"></div>
+          <div class="telephone zoomable"><img src="images-applis/bikefit-analyse.jpg" alt="BikeFit : analyse vidéo, squelette et angles au point mort bas" loading="lazy"></div>
+        </div>
+        <h3>BikeFit</h3>
+        <p>Une étude posturale d'atelier, à la maison. On filme le cycliste, l'appli mesure ses angles, guide chaque réglage pas à pas
+          et montre en 3D l'effet d'un changement avant même de toucher au vélo.</p>
+        <div class="puces-tech"><span>React</span><span>TypeScript</span><span>Android</span><span>3D</span></div>
+      </article>
+      <!-- Véhicules -->
+      <article class="appli apparait" style="--teinte:#f43f5e">
+        <div class="tag">Garage du foyer</div>
+        <div class="telephone zoomable"><img src="images-applis/vehicules-accueil.jpg" alt="Véhicules : accueil d'une voiture de démonstration" loading="lazy"></div>
+        <h3>Véhicules</h3>
+        <p>Tout l'entretien des véhicules du foyer, saisi depuis les factures : pièces changées, coûts par année, kilométrage estimé, prochaines échéances et usure des pneus.</p>
+        <div class="puces-tech"><span>C#</span><span>Blazor WebAssembly</span><span>PWA</span></div>
+      </article>
+
+      <!-- Chantier et Maison 3D -->
+      <article class="appli large apparait" style="--teinte:#22d3ee">
+        <div>
+          <div class="tag">Maison · chantier · 3D</div>
+          <h3>Chantier et Maison 3D</h3>
+          <p><strong>Vivre sa maison avant de la construire.</strong>
+            Tout le chantier tient dans une seule appli : planning des artisans, devis, factures, budget.
+            La maison renaît en 3D à partir des plans de l'architecte : on s'y promène, on déplace un meuble, on change un sol, une couleur.
+            On essaie, on corrige, on revient en arrière : rien à casser, rien à regretter.
+            Le jour des travaux, chaque choix est déjà le bon.</p>
+          <div class="puces-tech"><span>PWA</span><span>JavaScript</span><span>WebXR</span><span>Voix</span></div>
+        </div>
+        <div class="duo">
+          <div class="telephone zoomable"><img src="images-applis/chantier-bilan.jpg" alt="Chantier : tableau de bord, devis, facturé, payé et budget" loading="lazy"></div>
+          <div class="telephone zoomable"><img src="images-applis/chantier-planning.jpg" alt="Chantier : planning des tâches et alertes de chevauchement" loading="lazy"></div>
+        </div>
+        <div class="rangee-ecrans">
+          <div class="ecran-large zoomable"><img src="images-applis/maison-3d-sejour.jpg" alt="Maison 3D : visite du séjour (maquette modifiée)" loading="lazy"></div>
+          <div class="ecran-large zoomable"><img src="images-applis/maison-3d-ensemble.jpg" alt="Maison 3D : vue d'ensemble (plan modifié)" loading="lazy"></div>
+        </div>
+      </article>
+
+   </div>
+  </section>
+
+  <!-- ========== MÉTHODE ========== -->
+  <section>
+    <div class="etiquette-section apparait">Méthode</div>
+    <h2 class="apparait">L'IA écrit vite.<br><span class="degrade">Moi, je garantis.</span></h2>
+    <div class="principes">
+      <div class="principe apparait"><div class="numero degrade">01</div><h3>Je garde la main</h3><p>Conception, relecture, décision : l'IA accélère, elle ne décide pas.</p></div>
+      <div class="principe apparait"><div class="numero degrade">02</div><h3>Testé en vrai</h3><p>Rien n'est « fini » avant d'avoir tourné en vrai : sur PC pour l'ERP, sur téléphone, tablette et PC pour mes applis.</p></div>
+      <div class="principe apparait"><div class="numero degrade">03</div><h3>Zéro donnée perdue</h3><p>Sauvegarde avant chaque changement, fusion sans écrasement, historique.</p></div>
+      <div class="principe apparait"><div class="numero degrade">04</div><h3>Sécurité d'abord</h3><p>Code en dépôts privés, aucune donnée personnelle en ligne, contrôle avant chaque publication.</p></div>
+      <div class="principe apparait"><div class="numero degrade">05</div><h3>Des agents spécialisés</h3><p>Au travail, ils codent en WINDEV / WEBDEV à ma façon, gèrent l'administratif et éclairent les sujets complexes.</p></div>
+      <div class="principe apparait"><div class="numero degrade">06</div><h3>Tout est automatisé</h3><p>Ce site et mes deux CV sortent du même contenu : une mise à jour, trois documents.</p></div>
+    </div>
+  </section>
+
+  <!-- ========== COMPÉTENCES ========== -->
+  <section>
+    <div class="etiquette-section apparait">Compétences</div>
+    <h2 class="apparait">Ce que je maîtrise.</h2>
+    <div class="familles">
+      <div class="famille apparait"><h3>DÉVELOPPEMENT</h3><div class="puces-tech"><span>WINDEV 2024</span><span>WEBDEV 2024</span><span>WLangage</span><span>C# / .NET (en formation)</span><span>PHP (lecture, diagnostic SQL)</span></div></div>
+      <div class="famille apparait"><h3>DONNÉES ET INTERFACES</h3><div class="puces-tech"><span>SQL Server (ODBC)</span><span>Transact-SQL</span><span>SSIS</span><span>KingswaySoft</span><span>Dynamics 365</span><span>Webservices</span><span>XML</span></div></div>
+      <div class="famille apparait"><h3>DÉCISIONNEL</h3><div class="puces-tech"><span>IBM Cognos 10</span><span>Framework Manager</span><span>Report Studio</span></div></div>
+      <div class="famille apparait"><h3>IA ET MÉTHODE</h3><div class="puces-tech"><span>Merise (MCD, MLD)</span><span>Claude Code</span><span>Agents spécialisés</span><span>Cahiers des charges</span><span>Procédures</span><span>Formation</span></div></div>
+    </div>
+  </section>
+
+  <!-- ========== PARCOURS ========== -->
+  <section>
+    <div class="etiquette-section apparait">Parcours</div>
+    <h2 class="apparait">28 ans, une ligne droite.</h2>
+    <div class="frise">
+      <div class="jalon apparait"><div class="quand">2026</div><h3>C# et IA</h3><p>Formation C# / .NET, modernisation d'une application, agents IA spécialisés, conçus comme des membres de l'équipe : ils codent en WINDEV / WEBDEV sous ma conduite, et prennent en charge rapports de suivi, planning et mails préparés selon le contexte.</p></div>
+      <div class="jalon apparait"><div class="quand">DEPUIS 2008</div><h3>Concepteur développeur WINDEV / WEBDEV · groupe industriel, Bretagne</h3><p>ERP, interfaces SQL Server et Dynamics 365, décisionnel Cognos, webservices transporteurs, outils réglementaires livrés en flux tendu.</p></div>
+      <div class="jalon apparait"><div class="quand">1998 – 2008</div><h3>Analyste développeur, formateur, technicien · SSII, Redon</h3><p>Logiciels de gestion en WINDEV, prestations chez des éditeurs, cours WINDEV et Windows, maintenance de parcs.</p></div>
+      <div class="jalon apparait"><div class="quand">1998</div><h3>BTS Informatique de gestion</h3><p>Option développeur d'applications.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== APPEL FINAL ========== -->
+<section class="final">
+  <div class="conteneur">
+    <div class="etiquette-section apparait">Et maintenant ?</div>
+    <h2 class="apparait">Un métier à <span class="degrade">transformer</span> ?</h2>
+    <div class="boutons apparait">
+      <a class="bouton plein" href="https://www.linkedin.com/in/yoann-l-44799610/" target="_blank" rel="noopener">Échanger sur LinkedIn</a>
+      <a class="bouton vide" href="CV-Yoann-Lucas.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+    </div>
+  </div>
+</section>
+
+<footer>Site généré automatiquement à partir du même contenu que mes CV · version 0.3 · décembre 2026</footer>
+
+<script>
+  // Fait apparaître chaque bloc quand il entre à l'écran (comme une animation d'ouverture de fenêtre en WINDEV).
+  const observateur = new IntersectionObserver(entrees => {
+    for (const entree of entrees) {
+      if (!entree.isIntersecting) continue;
+      entree.target.classList.add('visible');
+      // Les compteurs défilent de 0 jusqu'à leur valeur.
+      entree.target.querySelectorAll('.compteur').forEach(compteur => {
+        const cible = Number(compteur.dataset.cible), debut = performance.now(), duree = 1400;
+        const avancer = maintenant => {
+          const progression = Math.min(1, (maintenant - debut) / duree);
+          compteur.textContent = Math.round(cible * (1 - Math.pow(1 - progression, 3)));
+          if (progression < 1) requestAnimationFrame(avancer);
+        };
+        requestAnimationFrame(avancer);
+      });
+      observateur.unobserve(entree.target);
+    }
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.apparait').forEach(bloc => observateur.observe(bloc));
+
+  // Agrandit une capture au clic ; un clic n'importe où (ou Échap) la referme.
+  const visionneuse = document.createElement('div');
+  visionneuse.className = 'visionneuse';
+  visionneuse.innerHTML = '<img alt=""><p>Données fictives · toucher pour fermer</p>';
+  document.body.appendChild(visionneuse);
+  const fermerVisionneuse = () => visionneuse.classList.remove('ouverte');
+  document.querySelectorAll('.zoomable img').forEach(capture => capture.addEventListener('click', () => {
+    visionneuse.querySelector('img').src = capture.src;
+    visionneuse.querySelector('img').alt = capture.alt;
+    visionneuse.classList.add('ouverte');
+  }));
+  visionneuse.addEventListener('click', fermerVisionneuse);
+  document.addEventListener('keydown', evenement => { if (evenement.key === 'Escape') fermerVisionneuse(); });
+</script>
+</body>
+</html>
